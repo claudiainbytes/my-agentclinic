@@ -4,8 +4,10 @@ Each group is small and ordered; later groups depend on earlier ones.
 
 ## 1. Scaffold the NestJS app
 1. Create `backend/` with the Nest CLI (npm, no git init), as its own app with its own `package.json`.
-2. Confirm `tsconfig.json` has `strict: true` (enable it if the template leaves it off).
-3. Confirm `npm run start`, `build`, `lint`, `test`, and `test:e2e` scripts exist.
+2. Confirm `tsconfig.json` has `strict: true` (the template only sets individual strict flags, so set `strict: true` explicitly).
+3. Fix `compilerOptions` for TypeScript 6 editors: remove the unused, deprecated `baseUrl`, and set `types: ["node", "jest"]` so `describe`/`it`/`expect` resolve (TS 6 no longer auto-includes `@types/*`).
+4. Confirm type definitions are installed as devDependencies: `@types/node`, `@types/jest`, `@types/express`, `@types/supertest`.
+5. Confirm `npm run start`, `build`, `lint`, `test`, and `test:e2e` scripts exist.
 
 ## 2. Health endpoint
 1. Add a `health` module (`HealthModule`, `HealthController`) and register it in `AppModule`.
