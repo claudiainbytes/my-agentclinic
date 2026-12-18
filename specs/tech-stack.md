@@ -35,7 +35,3 @@
 - TypeScript `strict` stays on, as in the existing `tsconfig.json`.
 - Target modern evergreen browsers only.
 - Keep the backend and frontend as two separate apps that talk over HTTP.
-
-## Notes
-
-- The current `src/index.ts` and root `tsconfig.json` are a placeholder skeleton. They will be replaced when the backend is scaffolded in roadmap phase 0.
