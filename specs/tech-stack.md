@@ -10,7 +10,7 @@
 | Database | SQLite |
 | Runtime | Node.js (current LTS) |
 | Package manager | npm |
-| Testing | Jest (Nest default) |
+| Testing | Vitest (validation); Jest (existing Nest default tests) |
 
 ## Backend: NestJS
 
@@ -30,12 +30,14 @@
 - Used by the NestJS backend for agents, ailments, therapies, and appointments.
 - Can be swapped for a server database later if the project outgrows prototype status.
 
+## Testing: Vitest
+
+- Vitest is used to validate each feature against its `validation.md`.
+- Run through an npm script (`test:vitest` in `backend/package.json`, `backend:test:vitest` from the repo root).
+- The existing Jest tests from the backend skeleton stay in place until they are migrated.
+
 ## Conventions
 
 - TypeScript `strict` stays on, as in the existing `tsconfig.json`.
 - Target modern evergreen browsers only.
 - Keep the backend and frontend as two separate apps that talk over HTTP.
-
-## Notes
-
-- The current `src/index.ts` and root `tsconfig.json` are a placeholder skeleton. They will be replaced when the backend is scaffolded in roadmap phase 0.
