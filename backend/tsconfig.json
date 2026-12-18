@@ -16,7 +16,7 @@
     "incremental": true,
     "skipLibCheck": true,
     "strict": true,
-    "types": ["node", "jest"],
+    "types": ["node", "jest", "vitest/globals"],
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true
   }

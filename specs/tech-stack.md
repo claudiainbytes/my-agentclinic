@@ -10,7 +10,7 @@
 | Database | SQLite |
 | Runtime | Node.js (current LTS) |
 | Package manager | npm |
-| Testing | Jest (Nest default) |
+| Testing | Vitest (validation); Jest (existing Nest default tests) |
 
 ## Backend: NestJS
 
@@ -29,6 +29,12 @@
 - Chosen because this project is a quick prototype: no separate server, a single local file, and zero setup.
 - Used by the NestJS backend for agents, ailments, therapies, and appointments.
 - Can be swapped for a server database later if the project outgrows prototype status.
+
+## Testing: Vitest
+
+- Vitest is used to validate each feature against its `validation.md`.
+- Run through an npm script (`test:vitest` in `backend/package.json`, `backend:test:vitest` from the repo root).
+- The existing Jest tests from the backend skeleton stay in place until they are migrated.
 
 ## Conventions
 
