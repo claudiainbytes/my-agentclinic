@@ -5,7 +5,9 @@ Each group is small and ordered; later groups depend on earlier ones.
 ## 1. Scaffold the Next.js app
 1. Create `frontend/` with `create-next-app` (TypeScript, ESLint, App Router, `src/` dir, npm, no git init).
 2. Confirm `tsconfig.json` has `strict: true`.
-3. Confirm `dev`, `build`, `start`, and `lint` scripts exist.
+3. Fix `compilerOptions` for TypeScript 6 editors: remove the unused, deprecated `baseUrl`, and set `types: ["node", "jest"]` so `describe`/`it`/`expect` resolve (TS 6 no longer auto-includes `@types/*`).
+4. Confirm type definitions are installed as devDependencies: `@types/node`, `@types/jest`, `@types/express`, `@types/supertest`.
+5. Confirm `npm run start`, `build`, `lint`, `test`, and `test:e2e` scripts exist.
 
 ## 2. Dashboard shell
 1. Replace the template home page in `src/app/page.tsx` with the shell: header, placeholder nav, empty main area.
