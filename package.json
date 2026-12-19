@@ -7,6 +7,9 @@
     "backend:build": "npm --prefix backend run build",
     "backend:test": "npm --prefix backend test",
     "backend:test:e2e": "npm --prefix backend run test:e2e",
-    "backend:test:vitest": "npm --prefix backend run test:vitest"
+    "backend:test:vitest": "npm --prefix backend run test:vitest",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "frontend:test": "npm --prefix frontend test"
   }
 }
