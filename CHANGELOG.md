@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-18
+- Show backend health status on the dashboard (roadmap 0.3)
 - Add Next.js frontend skeleton with a dashboard shell, Vitest tests, and root `frontend:*` scripts (roadmap 0.2)
 - Add spec for the frontend skeleton: requirements, plan, and validation (roadmap 0.2)
 - Add Vitest to the tech stack, with config, dev dependencies, and `test:vitest` scripts
