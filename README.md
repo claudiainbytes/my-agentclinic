@@ -27,3 +27,25 @@ npm run test:e2e    # end-to-end tests
 npm run lint
 npm run build
 ```
+
+## Running the frontend
+
+Prerequisites: Node.js (current LTS) and npm.
+
+```bash
+cd frontend
+npm install
+npm run dev            # serves on http://localhost:3000
+```
+
+Open <http://localhost:3000> to see the dashboard shell.
+
+Tests and checks (from `frontend/`):
+
+```bash
+npm test            # Vitest component tests
+npm run lint
+npm run build
+```
+
+From the repo root, `npm run frontend:dev`, `frontend:build`, and `frontend:test` do the same.

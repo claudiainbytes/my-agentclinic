@@ -34,6 +34,7 @@
 
 - Vitest is used to validate each feature against its `validation.md`.
 - Run through an npm script (`test:vitest` in `backend/package.json`, `backend:test:vitest` from the repo root).
+- The frontend uses Vitest with React Testing Library and jsdom (`npm test` in `frontend/`, `frontend:test` from the repo root).
 - The existing Jest tests from the backend skeleton stay in place until they are migrated.
 
 ## Conventions
