@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import BackendStatus, { StatusBadge } from "./backend-status";
+
 const navItems = ["Agents", "Ailments", "Therapies", "Appointments"];
 
 export default function Home() {
@@ -12,8 +15,11 @@ export default function Home() {
             ))}
           </ul>
         </nav>
-        {/* Backend status indicator goes here (roadmap 0.3). */}
-        <div data-testid="backend-status" className="status" />
+        <div data-testid="backend-status" className="status">
+          <Suspense fallback={<StatusBadge state="checking" />}>
+            <BackendStatus />
+          </Suspense>
+        </div>
       </header>
       <main className="main" />
     </>

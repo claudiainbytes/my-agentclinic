@@ -1,6 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import Home from './page';
 
+vi.mock('./backend-status', () => ({
+  default: () => null,
+  StatusBadge: () => null,
+}));
+
 describe('Home page', () => {
   it('renders the AgentClinic title', () => {
     render(<Home />);
