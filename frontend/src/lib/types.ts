@@ -14,3 +14,10 @@ export interface Ailment {
 export interface AgentWithAilments extends Agent {
   ailments: Ailment[];
 }
+
+export interface Therapy {
+  id: number;
+  name: string;
+  description: string;
+  durationMinutes: number;
+}

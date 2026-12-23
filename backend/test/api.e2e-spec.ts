@@ -104,4 +104,14 @@ describe('API (e2e)', () => {
       expect(ailments.map((a) => a.name)).toContain('Hallucination guilt');
     });
   });
+
+  describe('therapies', () => {
+    it('GET /therapies returns the seeded therapies', async () => {
+      const res = await http().get('/therapies').expect(200);
+      const therapies =
+        bodyOf<{ name: string; durationMinutes: number }[]>(res);
+      expect(therapies.map((t) => t.name)).toContain('Grounding in facts');
+      expect(therapies[0].durationMinutes).toBeGreaterThan(0);
+    });
+  });
 });

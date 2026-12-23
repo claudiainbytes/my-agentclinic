@@ -3,8 +3,15 @@ import { AgentsModule } from './agents/agents.module';
 import { AilmentsModule } from './ailments/ailments.module';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
+import { TherapiesModule } from './therapies/therapies.module';
 
 @Module({
-  imports: [DatabaseModule, HealthModule, AgentsModule, AilmentsModule],
+  imports: [
+    DatabaseModule,
+    HealthModule,
+    AgentsModule,
+    AilmentsModule,
+    TherapiesModule,
+  ],
 })
 export class AppModule {}
