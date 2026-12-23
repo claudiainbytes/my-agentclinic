@@ -58,6 +58,24 @@ describe('API (e2e)', () => {
       expect(bodyOf<{ name: string }>(res).name).toBe('Pixel');
     });
 
+    it('GET /agents/:id includes the agent ailments', async () => {
+      const res = await http().get('/agents/1').expect(200);
+      const names = bodyOf<{ ailments: { name: string }[] }>(res).ailments.map(
+        (a) => a.name,
+      );
+      expect(names).toEqual(['Misunderstood intent', 'Prompt fatigue']);
+    });
+
+    it('a newly created agent has no ailments', async () => {
+      const created = await http()
+        .post('/agents')
+        .send({ name: 'Nova' })
+        .expect(201);
+      const id = bodyOf<{ id: number }>(created).id;
+      const res = await http().get(`/agents/${id}`).expect(200);
+      expect(bodyOf<{ ailments: unknown[] }>(res).ailments).toEqual([]);
+    });
+
     it('GET /agents/:id returns 404 for an unknown or invalid id', async () => {
       await http().get('/agents/999').expect(404);
       await http().get('/agents/abc').expect(404);

@@ -10,3 +10,7 @@ export interface Ailment {
   name: string;
   description: string;
 }
+
+export interface AgentWithAilments extends Agent {
+  ailments: Ailment[];
+}

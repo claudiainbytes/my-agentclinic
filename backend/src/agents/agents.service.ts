@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service';
+import type { Ailment } from '../ailments/ailments.service';
 import { CreateAgentDto } from './create-agent.dto';
 
 export interface Agent {
@@ -7,6 +8,10 @@ export interface Agent {
   name: string;
   description: string;
   createdAt: string;
+}
+
+export interface AgentWithAilments extends Agent {
+  ailments: Ailment[];
 }
 
 interface AgentRow {
@@ -44,13 +49,22 @@ export class AgentsService {
     return toAgent(row);
   }
 
-  findOne(id: number): Agent {
+  findOne(id: number): AgentWithAilments {
     const row = this.database.db
       .prepare('SELECT * FROM agents WHERE id = ?')
       .get(id) as AgentRow | undefined;
     if (!row) {
       throw new NotFoundException(`Agent ${id} not found`);
     }
-    return toAgent(row);
+    const ailments = this.database.db
+      .prepare(
+        `SELECT a.id, a.name, a.description
+         FROM ailments a
+         JOIN agent_ailments aa ON aa.ailment_id = a.id
+         WHERE aa.agent_id = ?
+         ORDER BY a.name COLLATE NOCASE`,
+      )
+      .all(id) as Ailment[];
+    return { ...toAgent(row), ailments };
   }
 }

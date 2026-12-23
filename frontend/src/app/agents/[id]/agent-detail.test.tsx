@@ -21,11 +21,27 @@ describe('AgentDetail', () => {
       name: 'Pixel',
       description: 'Copywriter',
       createdAt: '2026-12-23T10:00:00.000Z',
+      ailments: [
+        { id: 3, name: 'Prompt fatigue', description: 'Too many rewrites' },
+      ],
     });
     render(await AgentDetail({ params: Promise.resolve({ id: '1' }) }));
     expect(apiGet).toHaveBeenCalledWith('/agents/1');
     expect(screen.getByRole('heading', { name: 'Pixel' })).toBeInTheDocument();
     expect(screen.getByText('Copywriter')).toBeInTheDocument();
+    expect(screen.getByText('Prompt fatigue')).toBeInTheDocument();
+  });
+
+  it('shows an empty state when the agent has no ailments', async () => {
+    vi.mocked(apiGet).mockResolvedValue({
+      id: 4,
+      name: 'Nova',
+      description: '',
+      createdAt: '2026-12-23T10:00:00.000Z',
+      ailments: [],
+    });
+    render(await AgentDetail({ params: Promise.resolve({ id: '4' }) }));
+    expect(screen.getByText('No ailments recorded.')).toBeInTheDocument();
   });
 
   it('shows the not-found page for an unknown agent', async () => {

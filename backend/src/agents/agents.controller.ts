@@ -8,7 +8,11 @@ import {
   Post,
 } from '@nestjs/common';
 import { CreateAgentDto } from './create-agent.dto';
-import { type Agent, AgentsService } from './agents.service';
+import {
+  type Agent,
+  type AgentWithAilments,
+  AgentsService,
+} from './agents.service';
 
 @Controller('agents')
 export class AgentsController {
@@ -26,7 +30,7 @@ export class AgentsController {
       new ParseIntPipe({ errorHttpStatusCode: HttpStatus.NOT_FOUND }),
     )
     id: number,
-  ): Agent {
+  ): AgentWithAilments {
     return this.agents.findOne(id);
   }
 

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ApiError, apiGet } from "../../../lib/api";
-import type { Agent } from "../../../lib/types";
+import type { AgentWithAilments } from "../../../lib/types";
 
 export default async function AgentDetail({
   params,
@@ -11,9 +11,9 @@ export default async function AgentDetail({
   await connection();
   const { id } = await params;
 
-  let agent: Agent;
+  let agent: AgentWithAilments;
   try {
-    agent = await apiGet<Agent>(`/agents/${encodeURIComponent(id)}`);
+    agent = await apiGet<AgentWithAilments>(`/agents/${encodeURIComponent(id)}`);
   } catch (err) {
     if (err instanceof ApiError && err.status === 404) notFound();
     throw err;
@@ -26,6 +26,19 @@ export default async function AgentDetail({
       <p className="muted">
         Registered {new Date(agent.createdAt).toLocaleDateString("en-US")}
       </p>
+      <h3>Ailments</h3>
+      {agent.ailments.length === 0 ? (
+        <p className="muted">No ailments recorded.</p>
+      ) : (
+        <ul className="list">
+          {agent.ailments.map((ailment) => (
+            <li key={ailment.id}>
+              <strong>{ailment.name}</strong>
+              {ailment.description && <p>{ailment.description}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
     </article>
   );
 }
