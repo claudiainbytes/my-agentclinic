@@ -79,10 +79,10 @@ export class AppointmentsService {
         'INSERT INTO appointments (agent_id, therapy_id, scheduled_at) VALUES (?, ?, ?)',
       )
       .run(dto.agentId, dto.therapyId, scheduledAt.toISOString());
-    return this.get(Number(lastInsertRowid));
+    return this.findOne(Number(lastInsertRowid));
   }
 
-  private get(id: number): Appointment {
+  findOne(id: number): Appointment {
     const row = this.database.db
       .prepare(`${SELECT} WHERE ap.id = ?`)
       .get(id) as AppointmentRow | undefined;

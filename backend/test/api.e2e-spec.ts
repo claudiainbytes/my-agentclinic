@@ -184,6 +184,28 @@ describe('API (e2e)', () => {
       ]);
     });
 
+    it('GET /appointments/:id returns agent, therapy and time', async () => {
+      const created = await http()
+        .post('/appointments')
+        .send(booking)
+        .expect(201);
+      const id = bodyOf<{ id: number }>(created).id;
+      const res = await http().get(`/appointments/${id}`).expect(200);
+      const appointment = bodyOf<{
+        scheduledAt: string;
+        agent: { name: string };
+        therapy: { name: string; durationMinutes: number };
+      }>(res);
+      expect(appointment.scheduledAt).toBe('2027-01-05T10:00:00.000Z');
+      expect(appointment.agent.name).toBe('Pixel');
+      expect(appointment.therapy.name).toBe('Grounding in facts');
+      expect(appointment.therapy.durationMinutes).toBe(60);
+    });
+
+    it('GET /appointments/:id returns 404 for an unknown id', async () => {
+      await http().get('/appointments/999').expect(404);
+    });
+
     it('GET /appointments is empty before anything is booked', async () => {
       const res = await http().get('/appointments').expect(200);
       expect(bodyOf<unknown[]>(res)).toEqual([]);

@@ -17,7 +17,7 @@ const form = (fields: Record<string, string>) => {
 describe('bookAppointment', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it('posts the booking and redirects to the schedule', async () => {
+  it('posts the booking and redirects to its detail page', async () => {
     vi.mocked(apiPost).mockResolvedValue({ id: 1 });
     await bookAppointment(
       {},
@@ -28,7 +28,7 @@ describe('bookAppointment', () => {
       therapyId: 2,
       scheduledAt: new Date('2027-01-05T10:00').toISOString(),
     });
-    expect(redirect).toHaveBeenCalledWith('/appointments');
+    expect(redirect).toHaveBeenCalledWith('/appointments/1');
   });
 
   it('asks for a time when none is given', async () => {

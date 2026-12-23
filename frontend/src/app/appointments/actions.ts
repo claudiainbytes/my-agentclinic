@@ -24,8 +24,9 @@ export async function bookAppointment(
     return { error: "Please choose a valid date and time." };
   }
 
+  let appointment: Appointment;
   try {
-    await apiPost<Appointment>("/appointments", {
+    appointment = await apiPost<Appointment>("/appointments", {
       agentId,
       therapyId,
       scheduledAt: date.toISOString(),
@@ -36,5 +37,5 @@ export async function bookAppointment(
     }
     return { error: "Could not book the appointment. Please try again." };
   }
-  redirect("/appointments");
+  redirect(`/appointments/${appointment.id}`);
 }

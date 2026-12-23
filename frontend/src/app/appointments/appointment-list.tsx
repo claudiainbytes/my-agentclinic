@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { apiGet } from "../../lib/api";
 import type { Appointment } from "../../lib/types";
@@ -21,7 +22,9 @@ export default async function AppointmentList() {
     <ul className="list">
       {appointments.map((appointment) => (
         <li key={appointment.id}>
-          <strong>{formatWhen(appointment.scheduledAt)}</strong>
+          <Link href={`/appointments/${appointment.id}`}>
+            <strong>{formatWhen(appointment.scheduledAt)}</strong>
+          </Link>
           <p>
             {appointment.agent.name} · {appointment.therapy.name}
           </p>

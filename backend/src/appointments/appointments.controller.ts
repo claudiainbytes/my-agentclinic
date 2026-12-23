@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpStatus,
+  Param,
+  ParseIntPipe,
+  Post,
+} from '@nestjs/common';
 import { type Appointment, AppointmentsService } from './appointments.service';
 import { CreateAppointmentDto } from './create-appointment.dto';
 
@@ -9,6 +17,17 @@ export class AppointmentsController {
   @Get()
   findAll(): Appointment[] {
     return this.appointments.findAll();
+  }
+
+  @Get(':id')
+  findOne(
+    @Param(
+      'id',
+      new ParseIntPipe({ errorHttpStatusCode: HttpStatus.NOT_FOUND }),
+    )
+    id: number,
+  ): Appointment {
+    return this.appointments.findOne(id);
   }
 
   @Post()
