@@ -28,6 +28,7 @@
 
 - Chosen because this project is a quick prototype: no separate server, a single local file, and zero setup.
 - Used by the NestJS backend for agents, ailments, therapies, and appointments.
+- Accessed with `better-sqlite3` (synchronous driver, no ORM). Request bodies are validated with `class-validator` and `class-transformer`.
 - Can be swapped for a server database later if the project outgrows prototype status.
 
 ## Testing: Vitest
