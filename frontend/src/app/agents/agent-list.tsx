@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { apiGet } from "../../lib/api";
 import type { Agent } from "../../lib/types";
@@ -14,7 +15,9 @@ export default async function AgentList() {
     <ul className="list">
       {agents.map((agent) => (
         <li key={agent.id}>
-          <strong>{agent.name}</strong>
+          <Link href={`/agents/${agent.id}`}>
+            <strong>{agent.name}</strong>
+          </Link>
           {agent.description && <p>{agent.description}</p>}
         </li>
       ))}

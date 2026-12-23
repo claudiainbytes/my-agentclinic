@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service';
 import { CreateAgentDto } from './create-agent.dto';
 
@@ -41,6 +41,16 @@ export class AgentsService {
     const row = this.database.db
       .prepare('SELECT * FROM agents WHERE id = ?')
       .get(lastInsertRowid) as AgentRow;
+    return toAgent(row);
+  }
+
+  findOne(id: number): Agent {
+    const row = this.database.db
+      .prepare('SELECT * FROM agents WHERE id = ?')
+      .get(id) as AgentRow | undefined;
+    if (!row) {
+      throw new NotFoundException(`Agent ${id} not found`);
+    }
     return toAgent(row);
   }
 }

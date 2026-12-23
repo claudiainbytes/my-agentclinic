@@ -53,6 +53,16 @@ describe('API (e2e)', () => {
       );
     });
 
+    it('GET /agents/:id returns one agent', async () => {
+      const res = await http().get('/agents/1').expect(200);
+      expect(bodyOf<{ name: string }>(res).name).toBe('Pixel');
+    });
+
+    it('GET /agents/:id returns 404 for an unknown or invalid id', async () => {
+      await http().get('/agents/999').expect(404);
+      await http().get('/agents/abc').expect(404);
+    });
+
     it('POST /agents without a name returns 400', async () => {
       await http().post('/agents').send({ description: 'x' }).expect(400);
     });
