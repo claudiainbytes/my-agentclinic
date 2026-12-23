@@ -77,4 +77,13 @@ describe('API (e2e)', () => {
       );
     });
   });
+
+  describe('ailments', () => {
+    it('GET /ailments returns the seeded ailments', async () => {
+      const res = await http().get('/ailments').expect(200);
+      const ailments = bodyOf<{ id: number; name: string }[]>(res);
+      expect(ailments.length).toBeGreaterThan(0);
+      expect(ailments.map((a) => a.name)).toContain('Hallucination guilt');
+    });
+  });
 });
