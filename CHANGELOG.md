@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-23
+- Document the MVP in the README and tech stack: database, API endpoints, and running both apps
+- Show appointment detail with agent, therapy, and time (roadmap 4.3)
+- List appointments as a schedule ordered by time (roadmap 4.2)
+- Book an appointment through the API and a form (roadmap 4.1)
+- Show which therapies address each ailment, and which ailments each therapy addresses (roadmap 3.2)
+- List therapies in the API and dashboard (roadmap 3.1)
+- Show an agent's ailments on its detail page (roadmap 2.2)
+- List ailments in the API and dashboard (roadmap 2.1)
+- Add agent detail endpoint and page (roadmap 1.3)
+- Add agents through the API and a create form (roadmap 1.2)
+- List agents in the API and dashboard (roadmap 1.1)
+- Add SQLite database module with schema, validation, CORS, and seed data
+- Add spec for the MVP: requirements, plan, and validation (roadmap 1.1 to 4.3)
+
 ## 2026-12-18
 - Show backend health status on the dashboard (roadmap 0.3)
 - Add Next.js frontend skeleton with a dashboard shell, Vitest tests, and root `frontend:*` scripts (roadmap 0.2)
