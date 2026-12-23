@@ -146,4 +146,48 @@ describe('API (e2e)', () => {
       expect(therapies[0].durationMinutes).toBeGreaterThan(0);
     });
   });
+
+  describe('appointments', () => {
+    const booking = {
+      agentId: 1,
+      therapyId: 2,
+      scheduledAt: '2027-01-05T10:00:00Z',
+    };
+
+    it('POST /appointments books an appointment', async () => {
+      const res = await http().post('/appointments').send(booking).expect(201);
+      const appointment = bodyOf<{
+        id: number;
+        scheduledAt: string;
+        agent: { name: string };
+        therapy: { name: string };
+      }>(res);
+      expect(typeof appointment.id).toBe('number');
+      expect(appointment.scheduledAt).toBe('2027-01-05T10:00:00.000Z');
+      expect(appointment.agent.name).toBe('Pixel');
+      expect(appointment.therapy.name).toBe('Grounding in facts');
+    });
+
+    it('POST /appointments rejects an invalid time', async () => {
+      await http()
+        .post('/appointments')
+        .send({ ...booking, scheduledAt: 'tomorrow-ish' })
+        .expect(400);
+      await http()
+        .post('/appointments')
+        .send({ agentId: 1, therapyId: 2 })
+        .expect(400);
+    });
+
+    it('POST /appointments rejects an unknown agent or therapy', async () => {
+      await http()
+        .post('/appointments')
+        .send({ ...booking, agentId: 999 })
+        .expect(400);
+      await http()
+        .post('/appointments')
+        .send({ ...booking, therapyId: 999 })
+        .expect(400);
+    });
+  });
 });

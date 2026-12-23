@@ -29,3 +29,11 @@ export interface TherapyWithAilments extends Therapy {
 export interface AilmentWithTherapies extends Ailment {
   therapies: Therapy[];
 }
+
+export interface Appointment {
+  id: number;
+  scheduledAt: string;
+  createdAt: string;
+  agent: Pick<Agent, "id" | "name">;
+  therapy: Pick<Therapy, "id" | "name" | "durationMinutes">;
+}
