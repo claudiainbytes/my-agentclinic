@@ -24,15 +24,48 @@ describe('API (e2e)', () => {
   });
 
   const http = () => request(app.getHttpServer());
+  const bodyOf = <T>(res: { body: unknown }): T => res.body as T;
 
   describe('agents', () => {
     it('GET /agents returns the seeded agents', async () => {
       const res = await http().get('/agents').expect(200);
-      expect(res.body.map((a: { name: string }) => a.name)).toEqual([
+      expect(bodyOf<{ name: string }[]>(res).map((a) => a.name)).toEqual([
         'Archie',
         'Bolt',
         'Pixel',
       ]);
+    });
+
+    it('POST /agents creates an agent that shows in the list', async () => {
+      const res = await http()
+        .post('/agents')
+        .send({ name: '  Nova  ', description: 'Overworked' })
+        .expect(201);
+      expect(bodyOf<unknown>(res)).toEqual(
+        expect.objectContaining({
+          id: expect.any(Number),
+          name: 'Nova',
+          description: 'Overworked',
+        }),
+      );
+      const list = await http().get('/agents').expect(200);
+      expect(bodyOf<{ name: string }[]>(list).map((a) => a.name)).toContain(
+        'Nova',
+      );
+    });
+
+    it('POST /agents without a name returns 400', async () => {
+      await http().post('/agents').send({ description: 'x' }).expect(400);
+    });
+
+    it('POST /agents with a blank name returns 400', async () => {
+      const res = await http()
+        .post('/agents')
+        .send({ name: '   ' })
+        .expect(400);
+      expect(bodyOf<{ message: string[] }>(res).message).toContain(
+        'name should not be empty',
+      );
     });
   });
 });

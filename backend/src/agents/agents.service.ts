@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service';
+import { CreateAgentDto } from './create-agent.dto';
 
 export interface Agent {
   id: number;
@@ -31,5 +32,15 @@ export class AgentsService {
       .prepare('SELECT * FROM agents ORDER BY name COLLATE NOCASE, id')
       .all() as AgentRow[];
     return rows.map(toAgent);
+  }
+
+  create(dto: CreateAgentDto): Agent {
+    const { lastInsertRowid } = this.database.db
+      .prepare('INSERT INTO agents (name, description) VALUES (?, ?)')
+      .run(dto.name, dto.description ?? '');
+    const row = this.database.db
+      .prepare('SELECT * FROM agents WHERE id = ?')
+      .get(lastInsertRowid) as AgentRow;
+    return toAgent(row);
   }
 }
