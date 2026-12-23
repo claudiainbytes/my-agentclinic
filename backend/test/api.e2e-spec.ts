@@ -168,6 +168,27 @@ describe('API (e2e)', () => {
       expect(appointment.therapy.name).toBe('Grounding in facts');
     });
 
+    it('GET /appointments lists bookings ordered by time', async () => {
+      await http()
+        .post('/appointments')
+        .send({ ...booking, scheduledAt: '2027-02-01T09:00:00Z' })
+        .expect(201);
+      await http().post('/appointments').send(booking).expect(201);
+      const res = await http().get('/appointments').expect(200);
+      const times = bodyOf<{ scheduledAt: string }[]>(res).map(
+        (a) => a.scheduledAt,
+      );
+      expect(times).toEqual([
+        '2027-01-05T10:00:00.000Z',
+        '2027-02-01T09:00:00.000Z',
+      ]);
+    });
+
+    it('GET /appointments is empty before anything is booked', async () => {
+      const res = await http().get('/appointments').expect(200);
+      expect(bodyOf<unknown[]>(res)).toEqual([]);
+    });
+
     it('POST /appointments rejects an invalid time', async () => {
       await http()
         .post('/appointments')

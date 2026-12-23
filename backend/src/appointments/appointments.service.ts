@@ -49,6 +49,13 @@ const toAppointment = (row: AppointmentRow): Appointment => ({
 export class AppointmentsService {
   constructor(private readonly database: DatabaseService) {}
 
+  findAll(): Appointment[] {
+    const rows = this.database.db
+      .prepare(`${SELECT} ORDER BY ap.scheduled_at, ap.id`)
+      .all() as AppointmentRow[];
+    return rows.map(toAppointment);
+  }
+
   create(dto: CreateAppointmentDto): Appointment {
     const { db } = this.database;
     const exists = (table: 'agents' | 'therapies', id: number) =>
