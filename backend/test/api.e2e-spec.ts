@@ -41,13 +41,12 @@ describe('API (e2e)', () => {
         .post('/agents')
         .send({ name: '  Nova  ', description: 'Overworked' })
         .expect(201);
-      expect(bodyOf<unknown>(res)).toEqual(
-        expect.objectContaining({
-          id: expect.any(Number),
-          name: 'Nova',
-          description: 'Overworked',
-        }),
+      const agent = bodyOf<{ id: number; name: string; description: string }>(
+        res,
       );
+      expect(typeof agent.id).toBe('number');
+      expect(agent.name).toBe('Nova');
+      expect(agent.description).toBe('Overworked');
       const list = await http().get('/agents').expect(200);
       expect(bodyOf<{ name: string }[]>(list).map((a) => a.name)).toContain(
         'Nova',

@@ -22,11 +22,7 @@ describe('AgentsService', () => {
   it('lists the seeded agents', () => {
     const agents = service.findAll();
     expect(agents.map((a) => a.name)).toEqual(['Archie', 'Bolt', 'Pixel']);
-    expect(agents[0]).toEqual(
-      expect.objectContaining({
-        id: expect.any(Number),
-        createdAt: expect.any(String),
-      }),
-    );
+    expect(typeof agents[0].id).toBe('number');
+    expect(typeof agents[0].createdAt).toBe('string');
   });
 });
