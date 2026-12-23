@@ -105,6 +105,38 @@ describe('API (e2e)', () => {
     });
   });
 
+  describe('therapies and ailments', () => {
+    it('GET /ailments/:id lists the therapies that address the ailment', async () => {
+      const list = await http().get('/ailments').expect(200);
+      const prompt = bodyOf<{ id: number; name: string }[]>(list).find(
+        (a) => a.name === 'Prompt fatigue',
+      );
+      const res = await http().get(`/ailments/${prompt!.id}`).expect(200);
+      const names = bodyOf<{ therapies: { name: string }[] }>(
+        res,
+      ).therapies.map((t) => t.name);
+      expect(names).toEqual([
+        'Clarifying-question coaching',
+        'Context window stretching',
+        'Rate-limit meditation',
+      ]);
+    });
+
+    it('GET /ailments/:id returns 404 for an unknown id', async () => {
+      await http().get('/ailments/999').expect(404);
+    });
+
+    it('GET /therapies includes the ailments each therapy addresses', async () => {
+      const res = await http().get('/therapies').expect(200);
+      const grounding = bodyOf<
+        { name: string; ailments: { name: string }[] }[]
+      >(res).find((t) => t.name === 'Grounding in facts');
+      expect(grounding!.ailments.map((a) => a.name)).toEqual([
+        'Hallucination guilt',
+      ]);
+    });
+  });
+
   describe('therapies', () => {
     it('GET /therapies returns the seeded therapies', async () => {
       const res = await http().get('/therapies').expect(200);

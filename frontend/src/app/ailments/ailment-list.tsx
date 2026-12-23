@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { apiGet } from "../../lib/api";
 import type { Ailment } from "../../lib/types";
@@ -14,7 +15,9 @@ export default async function AilmentList() {
     <ul className="list">
       {ailments.map((ailment) => (
         <li key={ailment.id}>
-          <strong>{ailment.name}</strong>
+          <Link href={`/ailments/${ailment.id}`}>
+            <strong>{ailment.name}</strong>
+          </Link>
           {ailment.description && <p>{ailment.description}</p>}
         </li>
       ))}

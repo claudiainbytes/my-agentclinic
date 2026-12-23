@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { apiGet } from "../../lib/api";
-import type { Therapy } from "../../lib/types";
+import type { TherapyWithAilments } from "../../lib/types";
 
 export default async function TherapyList() {
   await connection();
-  const therapies = await apiGet<Therapy[]>("/therapies");
+  const therapies = await apiGet<TherapyWithAilments[]>("/therapies");
 
   if (therapies.length === 0) {
     return <p className="muted">No therapies yet.</p>;
@@ -17,6 +18,17 @@ export default async function TherapyList() {
           <strong>{therapy.name}</strong>{" "}
           <span className="muted">· {therapy.durationMinutes} min</span>
           {therapy.description && <p>{therapy.description}</p>}
+          {therapy.ailments.length > 0 && (
+            <p>
+              Addresses:{" "}
+              {therapy.ailments.map((ailment, i) => (
+                <span key={ailment.id}>
+                  {i > 0 && ", "}
+                  <Link href={`/ailments/${ailment.id}`}>{ailment.name}</Link>
+                </span>
+              ))}
+            </p>
+          )}
         </li>
       ))}
     </ul>

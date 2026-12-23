@@ -1,5 +1,15 @@
-import { Controller, Get } from '@nestjs/common';
-import { type Ailment, AilmentsService } from './ailments.service';
+import {
+  Controller,
+  Get,
+  HttpStatus,
+  Param,
+  ParseIntPipe,
+} from '@nestjs/common';
+import {
+  type Ailment,
+  type AilmentWithTherapies,
+  AilmentsService,
+} from './ailments.service';
 
 @Controller('ailments')
 export class AilmentsController {
@@ -8,5 +18,16 @@ export class AilmentsController {
   @Get()
   findAll(): Ailment[] {
     return this.ailments.findAll();
+  }
+
+  @Get(':id')
+  findOne(
+    @Param(
+      'id',
+      new ParseIntPipe({ errorHttpStatusCode: HttpStatus.NOT_FOUND }),
+    )
+    id: number,
+  ): AilmentWithTherapies {
+    return this.ailments.findOne(id);
   }
 }

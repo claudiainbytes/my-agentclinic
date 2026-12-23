@@ -13,12 +13,18 @@ describe('TherapyList', () => {
         name: 'Rate-limit meditation',
         description: 'Breathe in, back off.',
         durationMinutes: 30,
+        ailments: [
+          { id: 4, name: 'Tool-call burnout', description: 'Too many calls' },
+        ],
       },
     ]);
     render(await TherapyList());
     expect(apiGet).toHaveBeenCalledWith('/therapies');
     expect(screen.getByText('Rate-limit meditation')).toBeInTheDocument();
     expect(screen.getByText(/30 min/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Tool-call burnout' }),
+    ).toHaveAttribute('href', '/ailments/4');
   });
 
   it('renders an empty state', async () => {

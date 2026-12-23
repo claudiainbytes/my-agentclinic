@@ -21,3 +21,11 @@ export interface Therapy {
   description: string;
   durationMinutes: number;
 }
+
+export interface TherapyWithAilments extends Therapy {
+  ailments: Ailment[];
+}
+
+export interface AilmentWithTherapies extends Ailment {
+  therapies: Therapy[];
+}
