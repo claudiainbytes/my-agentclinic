@@ -7,7 +7,9 @@ export default function AgentsPage() {
     <section>
       <div className="page-head">
         <h2>Agents</h2>
-        <Link href="/agents/new">Add agent</Link>
+        <Link role="button" href="/agents/new">
+          Add agent
+        </Link>
       </div>
       <Suspense fallback={<p className="muted">Loading agents…</p>}>
         <AgentList />

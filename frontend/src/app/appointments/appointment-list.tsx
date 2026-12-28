@@ -19,17 +19,19 @@ export default async function AppointmentList() {
   }
 
   return (
-    <ul className="list">
+    <div className="cards">
       {appointments.map((appointment) => (
-        <li key={appointment.id}>
-          <Link href={`/appointments/${appointment.id}`}>
-            <strong>{formatWhen(appointment.scheduledAt)}</strong>
-          </Link>
+        <article key={appointment.id}>
+          <h3>
+            <Link href={`/appointments/${appointment.id}`}>
+              {formatWhen(appointment.scheduledAt)}
+            </Link>
+          </h3>
           <p>
             {appointment.agent.name} · {appointment.therapy.name}
           </p>
-        </li>
+        </article>
       ))}
-    </ul>
+    </div>
   );
 }

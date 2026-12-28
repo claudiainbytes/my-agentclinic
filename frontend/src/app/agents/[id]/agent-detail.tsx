@@ -13,7 +13,9 @@ export default async function AgentDetail({
 
   let agent: AgentWithAilments;
   try {
-    agent = await apiGet<AgentWithAilments>(`/agents/${encodeURIComponent(id)}`);
+    agent = await apiGet<AgentWithAilments>(
+      `/agents/${encodeURIComponent(id)}`,
+    );
   } catch (err) {
     if (err instanceof ApiError && err.status === 404) notFound();
     throw err;
@@ -30,14 +32,14 @@ export default async function AgentDetail({
       {agent.ailments.length === 0 ? (
         <p className="muted">No ailments recorded.</p>
       ) : (
-        <ul className="list">
+        <div className="cards">
           {agent.ailments.map((ailment) => (
-            <li key={ailment.id}>
-              <strong>{ailment.name}</strong>
+            <article key={ailment.id}>
+              <h3>{ailment.name}</h3>
               {ailment.description && <p>{ailment.description}</p>}
-            </li>
+            </article>
           ))}
-        </ul>
+        </div>
       )}
     </article>
   );

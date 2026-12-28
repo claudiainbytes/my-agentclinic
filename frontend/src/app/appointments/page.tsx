@@ -7,7 +7,9 @@ export default function AppointmentsPage() {
     <section>
       <div className="page-head">
         <h2>Appointments</h2>
-        <Link href="/appointments/new">Book appointment</Link>
+        <Link role="button" href="/appointments/new">
+          Book appointment
+        </Link>
       </div>
       <Suspense fallback={<p className="muted">Loading appointments…</p>}>
         <AppointmentList />

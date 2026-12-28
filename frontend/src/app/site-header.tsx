@@ -11,24 +11,28 @@ export const navItems = [
 
 export default function SiteHeader() {
   return (
-    <header className="header">
-      <h1>
-        <Link href="/">AgentClinic</Link>
-      </h1>
-      <nav aria-label="Main">
-        <ul className="nav">
+    <header className="site-header">
+      <nav className="container" aria-label="Main">
+        <ul>
+          <li>
+            <h1>
+              <Link href="/">AgentClinic</Link>
+            </h1>
+          </li>
+        </ul>
+        <ul className="nav-links">
           {navItems.map((item) => (
             <li key={item.href}>
               <Link href={item.href}>{item.label}</Link>
             </li>
           ))}
         </ul>
+        <div data-testid="backend-status" className="status">
+          <Suspense fallback={<StatusBadge state="checking" />}>
+            <BackendStatus />
+          </Suspense>
+        </div>
       </nav>
-      <div data-testid="backend-status" className="status">
-        <Suspense fallback={<StatusBadge state="checking" />}>
-          <BackendStatus />
-        </Suspense>
-      </div>
     </header>
   );
 }

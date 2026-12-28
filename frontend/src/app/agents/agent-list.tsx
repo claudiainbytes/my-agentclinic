@@ -12,15 +12,19 @@ export default async function AgentList() {
   }
 
   return (
-    <ul className="list">
+    <div className="cards">
       {agents.map((agent) => (
-        <li key={agent.id}>
-          <Link href={`/agents/${agent.id}`}>
-            <strong>{agent.name}</strong>
-          </Link>
-          {agent.description && <p>{agent.description}</p>}
-        </li>
+        <article key={agent.id}>
+          <h3>
+            <Link href={`/agents/${agent.id}`}>{agent.name}</Link>
+          </h3>
+          <p>
+            {agent.description || (
+              <span className="muted">No description yet.</span>
+            )}
+          </p>
+        </article>
       ))}
-    </ul>
+    </div>
   );
 }

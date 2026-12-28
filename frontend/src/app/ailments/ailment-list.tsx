@@ -12,15 +12,15 @@ export default async function AilmentList() {
   }
 
   return (
-    <ul className="list">
+    <div className="cards">
       {ailments.map((ailment) => (
-        <li key={ailment.id}>
-          <Link href={`/ailments/${ailment.id}`}>
-            <strong>{ailment.name}</strong>
-          </Link>
+        <article key={ailment.id}>
+          <h3>
+            <Link href={`/ailments/${ailment.id}`}>{ailment.name}</Link>
+          </h3>
           {ailment.description && <p>{ailment.description}</p>}
-        </li>
+        </article>
       ))}
-    </ul>
+    </div>
   );
 }

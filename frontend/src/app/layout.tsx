@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import "@picocss/pico/css/pico.fuchsia.min.css";
+import "@picocss/pico/css/pico.colors.min.css";
 import "./globals.css";
 import SiteHeader from "./site-header";
 
@@ -23,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <SiteHeader />
-        <main className="main">{children}</main>
+        <main className="container">{children}</main>
       </body>
     </html>
   );
