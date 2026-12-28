@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import BackendStatus, { StatusBadge } from "./backend-status";
+import ThemeToggle from "./theme-toggle";
 
 export const navItems = [
   { label: "Agents", href: "/agents" },
@@ -27,10 +28,13 @@ export default function SiteHeader() {
             </li>
           ))}
         </ul>
-        <div data-testid="backend-status" className="status">
-          <Suspense fallback={<StatusBadge state="checking" />}>
-            <BackendStatus />
-          </Suspense>
+        <div className="header-tools">
+          <ThemeToggle />
+          <div data-testid="backend-status" className="status">
+            <Suspense fallback={<StatusBadge state="checking" />}>
+              <BackendStatus />
+            </Suspense>
+          </div>
         </div>
       </nav>
     </header>
