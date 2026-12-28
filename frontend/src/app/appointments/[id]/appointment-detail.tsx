@@ -35,8 +35,7 @@ export default async function AppointmentDetail({
         </dd>
         <dt>Therapy</dt>
         <dd>
-          {appointment.therapy.name} ({appointment.therapy.durationMinutes}{" "}
-          min)
+          {appointment.therapy.name} ({appointment.therapy.durationMinutes} min)
         </dd>
         <dt>When</dt>
         <dd>{formatWhen(appointment.scheduledAt)}</dd>

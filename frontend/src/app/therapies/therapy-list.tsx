@@ -12,11 +12,13 @@ export default async function TherapyList() {
   }
 
   return (
-    <ul className="list">
+    <div className="cards">
       {therapies.map((therapy) => (
-        <li key={therapy.id}>
-          <strong>{therapy.name}</strong>{" "}
-          <span className="muted">· {therapy.durationMinutes} min</span>
+        <article key={therapy.id}>
+          <h3>{therapy.name}</h3>
+          <p>
+            <span className="pill">{therapy.durationMinutes} min</span>
+          </p>
           {therapy.description && <p>{therapy.description}</p>}
           {therapy.ailments.length > 0 && (
             <p>
@@ -29,8 +31,8 @@ export default async function TherapyList() {
               ))}
             </p>
           )}
-        </li>
+        </article>
       ))}
-    </ul>
+    </div>
   );
 }

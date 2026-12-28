@@ -29,15 +29,17 @@ export default async function AilmentDetail({
       {ailment.therapies.length === 0 ? (
         <p className="muted">No therapies address this ailment yet.</p>
       ) : (
-        <ul className="list">
+        <div className="cards">
           {ailment.therapies.map((therapy) => (
-            <li key={therapy.id}>
-              <strong>{therapy.name}</strong>{" "}
-              <span className="muted">· {therapy.durationMinutes} min</span>
+            <article key={therapy.id}>
+              <h3>{therapy.name}</h3>
+              <p>
+                <span className="pill">{therapy.durationMinutes} min</span>
+              </p>
               {therapy.description && <p>{therapy.description}</p>}
-            </li>
+            </article>
           ))}
-        </ul>
+        </div>
       )}
     </article>
   );
