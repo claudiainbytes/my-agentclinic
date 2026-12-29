@@ -79,3 +79,22 @@ From the repo root, `npm run frontend:dev`, `frontend:build`, and `frontend:test
 ## Running both apps
 
 In two terminals: `npm run start:dev` in `backend/` and `npm run dev` in `frontend/`, then open <http://localhost:3000>.
+
+## Validating the specs
+
+Each `specs/*/validation.md` is a checklist of what must be true before the feature is mergeable. Every line has an id comment such as `<!-- check:backend-build -->`, and `scripts/validate.mjs` runs the ones a machine can check:
+
+```bash
+npm run validate                    # run everything, change nothing (about 2 minutes)
+npm run validate -- --spec mvp      # one spec: backend-skeleton, frontend-skeleton, or mvp
+npm run validate:update             # also tick passing items in validation.md
+```
+
+It runs the builds, linters and test suites (without `--fix`), starts the backend and the production frontend on free ports with a temporary database, probes every endpoint and page, and checks files and git history. It only stops the processes it started. The exit code is non-zero if anything fails.
+
+Results:
+- **PASS** is ticked by `--update`; **FAIL** is left unticked with a `last run: FAIL` note.
+- **MANUAL** items need a person (browser checks, console errors, following the README from a fresh clone). The script never ticks them, and `--update` keeps whatever you set by hand.
+- **SUPERSEDED** items were true when the spec was written but later work changed them on purpose (for example, "no database" before the MVP). They are ticked with a note.
+
+The script drives the API directly. It does not submit the add-agent and booking forms in a browser.
