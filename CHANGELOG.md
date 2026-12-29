@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28
+- Add a `validate` script that runs the checkable items in each `validation.md`, with `validate:update` to tick them
+- Mark the out-of-date scope guards in the older validation checklists as superseded
+- Style the frontend with Pico.css: colored header, responsive card grid, native forms and buttons
+- Update the frontend skeleton plan with a Pico.css styling group (roadmap 0.2)
+
 ## 2026-12-23
 - Document the MVP in the README and tech stack: database, API endpoints, and running both apps
 - Show appointment detail with agent, therapy, and time (roadmap 4.3)

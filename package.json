@@ -10,6 +10,8 @@
     "backend:test:vitest": "npm --prefix backend run test:vitest",
     "frontend:dev": "npm --prefix frontend run dev",
     "frontend:build": "npm --prefix frontend run build",
-    "frontend:test": "npm --prefix frontend test"
+    "frontend:test": "npm --prefix frontend test",
+    "validate": "node scripts/validate.mjs",
+    "validate:update": "node scripts/validate.mjs --update"
   }
 }
