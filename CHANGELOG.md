@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-28
+- Add a dark/light mode toggle in the header, with a camel color theme for light mode
 - Add a `validate` script that runs the checkable items in each `validation.md`, with `validate:update` to tick them
 - Mark the out-of-date scope guards in the older validation checklists as superseded
 - Style the frontend with Pico.css: colored header, responsive card grid, native forms and buttons
