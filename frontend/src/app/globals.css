@@ -5,12 +5,53 @@
   --pico-font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+/* Card accent colors (rotated per card); the light theme overrides them */
+:root {
+  --card-accent-2: var(--pico-color-azure-500, #017fc0);
+  --card-accent-3: var(--pico-color-amber-500, #f2df0d);
+}
+
+/* Light theme: camel palette. Dark theme keeps Pico's fuchsia. */
+:root[data-theme="light"] {
+  --pico-background-color: #f6ecdc;
+  --pico-color: #3b2a1b;
+  --pico-muted-color: #7d6650;
+  --pico-muted-border-color: #dcc8aa;
+  --pico-h1-color: #3b2a1b;
+  --pico-h2-color: #3b2a1b;
+  --pico-h3-color: #4a3622;
+  --pico-h4-color: #4a3622;
+  --pico-h5-color: #4a3622;
+  --pico-h6-color: #4a3622;
+  --pico-card-background-color: #fbf5ea;
+  --pico-card-sectioning-background-color: #f1e3cc;
+  --pico-card-border-color: #e3d2b5;
+  --pico-primary: #8b5e34;
+  --pico-primary-background: #8b5e34;
+  --pico-primary-border: #8b5e34;
+  --pico-primary-underline: rgb(139 94 52 / 0.5);
+  --pico-primary-hover: #6b4423;
+  --pico-primary-hover-background: #6b4423;
+  --pico-primary-hover-border: #6b4423;
+  --pico-primary-hover-underline: #6b4423;
+  --pico-primary-focus: rgb(193 154 107 / 0.5);
+  --pico-primary-inverse: #fff;
+  --pico-form-element-background-color: #fffaf1;
+  --pico-form-element-border-color: #cdb48f;
+  --pico-form-element-color: #3b2a1b;
+  --pico-form-element-active-border-color: #8b5e34;
+  --pico-form-element-focus-color: #8b5e34;
+  --pico-del-color: #a23a22;
+  --card-accent-2: #c19a6b;
+  --card-accent-3: #6f7f4a;
+}
+
 /* Header band */
 .site-header {
   background: linear-gradient(
     120deg,
     var(--pico-primary-background),
-    var(--pico-color-purple-550, var(--pico-primary-hover-background))
+    var(--header-gradient-end, var(--pico-primary-hover-background))
   );
   color: var(--pico-primary-inverse);
   margin-bottom: var(--pico-block-spacing-vertical);
@@ -96,11 +137,11 @@
 }
 
 .cards article:nth-child(3n + 2) {
-  border-top-color: var(--pico-color-azure-500, #017fc0);
+  border-top-color: var(--card-accent-2);
 }
 
 .cards article:nth-child(3n) {
-  border-top-color: var(--pico-color-amber-500, #f2df0d);
+  border-top-color: var(--card-accent-3);
 }
 
 .cards article h3 {
@@ -142,4 +183,32 @@ dl dt {
 dl dd {
   margin: 0 0 1rem;
   font-size: 1.1rem;
+}
+
+:root[data-theme="light"] {
+  --header-gradient-end: #b98a55;
+}
+
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-toggle {
+  width: auto;
+  margin: 0;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.9rem;
+  color: inherit;
+  background: rgb(255 255 255 / 0.2);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 999px;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus {
+  background: rgb(255 255 255 / 0.35);
+  color: inherit;
 }
